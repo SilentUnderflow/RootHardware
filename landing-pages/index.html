@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Hardware — Desenvolvimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="../" class="mono display" style="font-weight: 700; font-size: 17px;">root<span style="color: var(--accent);">_</span>hardware</a>
+    <div class="nav-actions">
+      <div class="navlinks">
+        <a href="#services" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="o que fazemos" data-en="what we build">o que fazemos</a>
+        <a href="#portfolio" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="portfólio" data-en="portfolio">portfólio</a>
+        <a href="#pricing" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="preços" data-en="pricing">preços</a>
+        <a href="#contact" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="contato" data-en="contact">contato</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang-btn="pt" class="active" aria-pressed="true">PT</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta i18n" data-pt="Começar" data-en="Start now">Começar</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <canvas data-particles aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <span class="pill i18n" data-pt="DESENVOLVIMENTO SOB MEDIDA · DO SITE AO APP" data-en="CUSTOM DEVELOPMENT · FROM WEBSITE TO APP">DESENVOLVIMENTO SOB MEDIDA · DO SITE AO APP</span>
+      <h1 class="i18n" data-pt="O que seu negócio precisa, feito por um desenvolvedor de verdade." data-en="Whatever your business needs, built by a real developer.">O que seu negócio precisa, feito por um desenvolvedor de verdade.</h1>
+      <p style="margin:0; font-size:16px; line-height:1.6; color:var(--muted); max-width:540px;" class="i18n" data-pt="Landing page é o ponto de entrada mais rápido — no ar em dias — mas não é a única opção. Aplicativo web, sistema sob medida, app desktop, Android ou iOS: a gente conversa e constrói o que realmente resolve o seu caso, sem empurrar um pacote fechado pra tudo." data-en="A landing page is the fastest way to start — live in days — but it's not the only option. Web app, custom system, desktop app, Android or iOS: we talk it through and build what actually fits your case, not a one-size package.">Landing page é o ponto de entrada mais rápido — no ar em dias — mas não é a única opção. Aplicativo web, sistema sob medida, app desktop, Android ou iOS: a gente conversa e constrói o que realmente resolve o seu caso, sem empurrar um pacote fechado pra tudo.</p>
+      <div class="cta-row">
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary i18n" data-pt="Fale no WhatsApp" data-en="Talk to us on WhatsApp">Fale no WhatsApp</a>
+        <a href="https://instagram.com/root.hardware" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">@root.hardware</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="card term mono">
+        <div class="dots">
+          <span style="background:#ff5f56;"></span><span style="background:#ffbd2e;"></span><span style="background:#27c93f;"></span>
+        </div>
+        <div style="color:#6b6b6b;">$ root@hardware ~</div>
+        <div><span style="color:var(--accent);">&#10148;</span> ls dev/</div>
+        <div style="color:#d8d8d8; padding-left:14px;">landing-page/&nbsp;&nbsp;app-web/&nbsp;&nbsp;app-desktop/&nbsp;&nbsp;android/&nbsp;&nbsp;ios/</div>
+        <div><span style="color:var(--accent);">&#10148;</span> cat dev/landing-page/pricing.md</div>
+        <div style="color:#d8d8d8; padding-left:14px;">Brasil ........ R$300</div>
+        <div style="color:#d8d8d8; padding-left:14px;">EUA / fora ..... $300</div>
+        <div><span style="color:var(--accent);">&#10148;</span> cat dev/app-*/pricing.md</div>
+        <div style="color:#d8d8d8; padding-left:14px;" class="i18n" data-pt="sob consulta — depende do escopo" data-en="by consultation — depends on scope">sob consulta — depende do escopo</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <span class="pill i18n" data-pt="O QUE A GENTE DESENVOLVE" data-en="WHAT WE BUILD">O QUE A GENTE DESENVOLVE</span>
+    <h2 style="margin-top:14px; margin-bottom:24px;" class="i18n" data-pt="Escolha o formato certo pro seu projeto" data-en="Pick the right format for your project">Escolha o formato certo pro seu projeto</h2>
+    <div class="grid grid-3">
+      <div class="card svc" style="border-color: rgba(57,255,141,0.35);">
+        <div class="mono" style="color:var(--accent); font-size:12.5px;" class="i18n" data-pt="MAIS RÁPIDO" data-en="FASTEST">MAIS RÁPIDO</div>
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Landing Page" data-en="Landing Page">Landing Page</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Página única, pronta pra celular, no ar em 3–5 dias úteis. Preço fechado — veja abaixo." data-en="Single page, mobile-ready, live in 3–5 business days. Fixed price — see below.">Página única, pronta pra celular, no ar em 3–5 dias úteis. Preço fechado — veja abaixo.</div>
+      </div>
+      <div class="card svc">
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Aplicativo Web" data-en="Web App">Aplicativo Web</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Sistema com login, painel, banco de dados — pra processos que uma página simples não resolve." data-en="A system with login, dashboard, database — for workflows a simple page can't handle.">Sistema com login, painel, banco de dados — pra processos que uma página simples não resolve.</div>
+      </div>
+      <div class="card svc">
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Aplicativo Desktop (.exe)" data-en="Desktop App (.exe)">Aplicativo Desktop (.exe)</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Programa instalável pra Windows, rodando local, sem depender de internet pra funcionar." data-en="An installable program for Windows, running locally, no internet dependency required.">Programa instalável pra Windows, rodando local, sem depender de internet pra funcionar.</div>
+      </div>
+      <div class="card svc">
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="App Android" data-en="Android App">App Android</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Aplicativo nativo ou híbrido pro seu público que já vive no celular." data-en="Native or hybrid app for an audience that already lives on their phone.">Aplicativo nativo ou híbrido pro seu público que já vive no celular.</div>
+      </div>
+      <div class="card svc">
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="App iOS" data-en="iOS App">App iOS</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Mesma ideia, pro ecossistema Apple — iPhone e iPad." data-en="Same idea, for the Apple ecosystem — iPhone and iPad.">Mesma ideia, pro ecossistema Apple — iPhone e iPad.</div>
+      </div>
+      <div class="card svc">
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Sistema sob medida" data-en="Custom system">Sistema sob medida</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Não se encaixou em nenhuma das opções acima? Conta o que você precisa e a gente desenha a solução." data-en="Doesn't fit any of the above? Tell us what you need and we'll design the solution.">Não se encaixou em nenhuma das opções acima? Conta o que você precisa e a gente desenha a solução.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <span class="pill i18n" data-pt="PROVA, NÃO PROMESSA" data-en="PROOF, NOT PROMISES">PROVA, NÃO PROMESSA</span>
+    <h2 class="display" style="margin-top:14px;" class="i18n" data-pt="Trabalho real, já no ar" data-en="Real work, already live">Trabalho real, já no ar</h2>
+    <p style="margin:0 0 24px; color:var(--muted); font-size:15px; max-width:620px;" class="i18n" data-pt="Essa é a mesma qualidade e estrutura em que toda landing page da Root Hardware se baseia — site de cliente real, em produção hoje." data-en="This is the same build quality and structure every Root Hardware landing page is based on — a real client site, in production today.">Essa é a mesma qualidade e estrutura em que toda landing page da Root Hardware se baseia — site de cliente real, em produção hoje.</p>
+    <div class="card" style="overflow:hidden; display:flex; flex-direction:column;">
+      <div style="aspect-ratio:16/10; overflow:hidden; background:#161616;">
+        <img src="../assets/img/marmorialpedras-portfolio.jpg" alt="Screenshot do site marmorialpedras.com" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
+      </div>
+      <div style="padding:26px; display:flex; flex-direction:column; gap:10px;">
+        <div class="mono" style="color:var(--accent); font-size:12.5px;">marmorialpedras.com</div>
+        <div style="font-size:19px; font-weight:700;">Marmorial Pedras</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Site de uma página, feito e mantido para uma marmoraria em funcionamento — portfólio, serviços e contato, no ar e recebendo tráfego real de clientes." data-en="One-page site built and maintained for a working stoneworks business — portfolio, services and contact, live and handling real customer traffic.">Site de uma página, feito e mantido para uma marmoraria em funcionamento — portfólio, serviços e contato, no ar e recebendo tráfego real de clientes.</div>
+        <a href="https://marmorialpedras.com" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:13px; color:var(--accent); margin-top:4px;" class="i18n" data-pt="&rarr; ver site no ar" data-en="&rarr; view live site">&rarr; ver site no ar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <span class="pill i18n" data-pt="PREÇO FECHADO PRA LANDING PAGE" data-en="FIXED PRICE FOR LANDING PAGES">PREÇO FECHADO PRA LANDING PAGE</span>
+    <h2 style="margin-top:14px; margin-bottom:8px;" class="i18n" data-pt="Preço simples pra landing page" data-en="Simple landing page pricing">Preço simples pra landing page</h2>
+    <p style="margin:0 0 24px; color:var(--muted); font-size:14px; max-width:620px;" class="i18n" data-pt="Pra aplicativo web, desktop, Android, iOS ou sistema sob medida, o orçamento é sob consulta — depende do escopo do projeto." data-en="For web, desktop, Android, iOS apps or a custom system, pricing is by consultation — it depends on the project's scope.">Pra aplicativo web, desktop, Android, iOS ou sistema sob medida, o orçamento é sob consulta — depende do escopo do projeto.</p>
+    <div class="grid grid-3">
+      <div class="card svc">
+        <div class="mono" style="font-size:12.5px; color:#999;" class="i18n" data-pt="BRASIL" data-en="BRAZIL">BRASIL</div>
+        <div style="font-size:36px; font-weight:700;">R$300</div>
+        <ul class="feat">
+          <li class="i18n" data-pt="&check; Landing page de 1 página, pronta pra celular" data-en="&check; 1-page landing page, mobile-ready">&check; Landing page de 1 página, pronta pra celular</li>
+          <li class="i18n" data-pt="&check; Feita com as informações reais do seu negócio" data-en="&check; Built on your real business info">&check; Feita com as informações reais do seu negócio</li>
+          <li class="i18n" data-pt="&check; Até 2 rodadas de revisão" data-en="&check; Up to 2 rounds of revisions">&check; Até 2 rodadas de revisão</li>
+          <li class="i18n" data-pt="&check; No ar em 3–5 dias úteis" data-en="&check; Live in 3–5 business days">&check; No ar em 3–5 dias úteis</li>
+          <li style="color:#888;" class="i18n" data-pt="Domínio e hospedagem: à parte" data-en="Domain &amp; hosting: not included">Domínio e hospedagem: à parte</li>
+        </ul>
+      </div>
+      <div class="card svc" style="border-color: rgba(57,255,141,0.35);">
+        <div class="mono" style="font-size:12.5px; color:#999;" class="i18n" data-pt="EUA E INTERNACIONAL" data-en="US &amp; INTERNATIONAL">EUA E INTERNACIONAL</div>
+        <div style="font-size:36px; font-weight:700;">$300</div>
+        <ul class="feat">
+          <li class="i18n" data-pt="&check; Landing page de 1 página, pronta pra celular" data-en="&check; 1-page landing page, mobile-ready">&check; Landing page de 1 página, pronta pra celular</li>
+          <li class="i18n" data-pt="&check; Feita com as informações reais do seu negócio" data-en="&check; Built on your real business info">&check; Feita com as informações reais do seu negócio</li>
+          <li class="i18n" data-pt="&check; Até 2 rodadas de revisão" data-en="&check; Up to 2 rounds of revisions">&check; Até 2 rodadas de revisão</li>
+          <li class="i18n" data-pt="&check; No ar em 3–5 dias úteis" data-en="&check; Live in 3–5 business days">&check; No ar em 3–5 dias úteis</li>
+          <li style="color:#888;" class="i18n" data-pt="Domínio e hospedagem: à parte" data-en="Domain &amp; hosting: not included">Domínio e hospedagem: à parte</li>
+        </ul>
+      </div>
+      <div class="card svc" style="background: linear-gradient(180deg, rgba(57,255,141,0.07), transparent);">
+        <div class="mono" style="font-size:12.5px; color:var(--accent);" class="i18n" data-pt="COMO FUNCIONA O PAGAMENTO" data-en="HOW PAYMENT WORKS">COMO FUNCIONA O PAGAMENTO</div>
+        <div style="font-size:16px; font-weight:700; margin-top:2px;" class="i18n" data-pt="50% pra começar, 50% na entrega" data-en="50% to start, 50% on delivery">50% pra começar, 50% na entrega</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Sem plataforma de pagamento, sem intermediário — você negocia direto com a gente, por WhatsApp ou Instagram, do início ao fim." data-en="No payment platform, no middleman — you deal directly with us, by WhatsApp or Instagram, start to finish.">Sem plataforma de pagamento, sem intermediário — você negocia direto com a gente, por WhatsApp ou Instagram, do início ao fim.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:24px;" class="i18n" data-pt="Como funciona" data-en="How it works">Como funciona</h2>
+    <div class="grid grid-3">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="mono" style="font-size:26px; font-weight:700; color:var(--accent);">01</div>
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Conte sobre seu negócio" data-en="Tell us about your business">Conte sobre seu negócio</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Mande mensagem no WhatsApp ou Instagram com o que você faz e o que quer que o visitante veja." data-en="Message us on WhatsApp or Instagram with what you do and what you want visitors to see.">Mande mensagem no WhatsApp ou Instagram com o que você faz e o que quer que o visitante veja.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="mono" style="font-size:26px; font-weight:700; color:var(--accent);">02</div>
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="A gente constrói sua página" data-en="We build your page">A gente constrói sua página</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Você pode pedir ajustes enquanto trabalhamos — nada fica travado até você aprovar." data-en="You can ask for changes while we work — nothing is locked until you approve it.">Você pode pedir ajustes enquanto trabalhamos — nada fica travado até você aprovar.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="mono" style="font-size:26px; font-weight:700; color:var(--accent);">03</div>
+        <div style="font-weight:700; font-size:15.5px;" class="i18n" data-pt="Aprove e vá ao ar" data-en="Approve &amp; go live">Aprove e vá ao ar</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;" class="i18n" data-pt="Pagamento final, e sua página entra no ar em até 3–5 dias úteis desde o início." data-en="Final payment, and your page goes live within 3–5 business days of starting.">Pagamento final, e sua página entra no ar em até 3–5 dias úteis desde o início.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:44px;">
+    <div class="card contact-card">
+      <div style="max-width:460px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:22px; font-weight:700;" class="i18n" data-pt="Pronto pra colocar seu negócio online?" data-en="Ready to get your business online?">Pronto pra colocar seu negócio online?</div>
+        <div style="color:var(--muted); font-size:14px;">pablo.dev.ferreira@gmail.com &middot; @root.hardware</div>
+      </div>
+      <div class="cta-row">
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary i18n" data-pt="Chamar no WhatsApp" data-en="WhatsApp us">Chamar no WhatsApp</a>
+        <a href="https://instagram.com/root.hardware" target="_blank" rel="noopener noreferrer" class="btn btn-ghost i18n" data-pt="Mandar DM no Instagram" data-en="DM on Instagram">Mandar DM no Instagram</a>
+        <button type="button" class="btn btn-ghost i18n" data-copy="pablo.dev.ferreira@gmail.com" data-pt="Copiar e-mail" data-en="Copy email" data-copied-pt="E-mail copiado!" data-copied-en="Email copied!">Copiar e-mail</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono">root_hardware &copy; 2026</div>
+    <div class="i18n" data-pt="Desenvolvimento web, mobile e desktop para pequenos negócios — Brasil e mundo" data-en="Web, mobile &amp; desktop development for small businesses — Brazil &amp; worldwide">Desenvolvimento web, mobile e desktop para pequenos negócios — Brasil e mundo</div>
+  </footer>
+
+</div>
+<script src="../assets/particles.js"></script>
+<script src="../assets/copy.js"></script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>
