@@ -1,0 +1,17 @@
+# Root Hardware
+
+> Root Hardware é uma empresa de tecnologia que atua em três frentes: desenvolvimento de software (landing pages, aplicativos web, desktop, Android e iOS, sistemas sob medida), manutenção e conserto de hardware, e suporte de TI (remoto e presencial).
+
+Contato: pablo.dev.ferreira@gmail.com · WhatsApp e Instagram: @root.hardware
+
+## Páginas
+
+- [Visão geral](https://silentunderflow.github.io/RootHardware/): resumo das três frentes de atuação, com portfólio e contato.
+- [Desenvolvimento](https://silentunderflow.github.io/RootHardware/landing-pages/): landing pages (preço fechado, no ar em dias), aplicativo web, aplicativo desktop (.exe), app Android, app iOS e sistema sob medida. Orçamento de landing page é fixo; demais formatos são sob consulta, conforme escopo.
+- [Manutenção de Hardware](https://silentunderflow.github.io/RootHardware/hardware-manutencao/): limpeza e cuidado térmico, diagnóstico e conserto, upgrades, remoção de vírus e malware, formatação e configuração, atendimento a domicílio. Mais de 10 anos de experiência prática.
+- [Suporte de TI](https://silentunderflow.github.io/RootHardware/suporte-ti/): suporte remoto e presencial, configuração de rede, segurança básica, configuração de backup.
+
+## Observações
+
+- Preços publicados valem só para o pacote de landing page; os demais serviços não têm preço fixo divulgado — recomenda-se pedir orçamento via WhatsApp ou e-mail.
+- Atendimento presencial e remoto, sem localização fixa divulgada no site.
