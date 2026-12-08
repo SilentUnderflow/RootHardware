@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Hardware — Painel de leads</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { padding: 24px 0 60px; }
+  .admin-wrap { max-width: 1000px; margin: 0 auto; padding: 0 18px; }
+  .admin-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .login-card { max-width: 380px; margin: 60px auto 0; padding: 32px 24px; display:flex; flex-direction:column; gap:14px; }
+  table.leads-table { width:100%; border-collapse: collapse; font-size: 13.5px; }
+  table.leads-table th, table.leads-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align: top; }
+  table.leads-table th { color: var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+  table.leads-table select { background:#0a0a0a; border:1px solid var(--border); border-radius:8px; color:#e8e8e8; font:inherit; font-size:13px; padding:6px 8px; }
+  .leads-table-wrap { overflow-x:auto; }
+  .empty-state { color: var(--muted); padding: 40px 0; text-align:center; }
+  .tag { font-family:'JetBrains Mono', monospace; font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid var(--border); display:inline-block; }
+  .tag.novo { color: var(--accent); border-color: rgba(57,255,141,0.35); }
+  .tag.contatado { color: #ffd166; border-color: rgba(255,209,102,0.35); }
+  .tag.fechado { color: #6ec6ff; border-color: rgba(110,198,255,0.35); }
+  .tag.perdido { color: #888; }
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="admin-header">
+    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware <span style="color:var(--muted); font-weight:400; font-size:13px;">/ leads</span></a>
+    <button id="logout-btn" class="btn btn-ghost" style="display:none; width:auto; padding:8px 16px; min-height:auto;">Sair</button>
+  </div>
+
+  <div id="login-view" class="card login-card">
+    <div style="font-size:18px; font-weight:700;">Entrar</div>
+    <div style="color:var(--muted); font-size:13px;">Acesso restrito — só pra gerenciar os leads recebidos pelo site.</div>
+    <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+      <input type="email" id="login-email" placeholder="E-mail" required style="background:#0a0a0a; border:1px solid var(--border); border-radius:10px; color:#e8e8e8; font:inherit; font-size:15px; padding:12px 14px;">
+      <input type="password" id="login-password" placeholder="Senha" required style="background:#0a0a0a; border:1px solid var(--border); border-radius:10px; color:#e8e8e8; font:inherit; font-size:15px; padding:12px 14px;">
+      <button type="submit" class="btn btn-primary">Entrar</button>
+      <button type="button" id="signup-btn" class="btn btn-ghost">Criar acesso (primeira vez)</button>
+      <div id="login-status" style="font-size:13px; min-height:18px; color:#ff6b6b;"></div>
+    </form>
+  </div>
+
+  <div id="leads-view" style="display:none;">
+    <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
+      <div class="card" style="padding:14px 18px;">
+        <div class="mono" style="font-size:22px; font-weight:700; color:var(--accent);" id="stat-total">0</div>
+        <div style="font-size:12px; color:var(--muted);">total</div>
+      </div>
+      <div class="card" style="padding:14px 18px;">
+        <div class="mono" style="font-size:22px; font-weight:700;" id="stat-novo">0</div>
+        <div style="font-size:12px; color:var(--muted);">novos</div>
+      </div>
+      <button id="refresh-btn" class="btn btn-ghost" style="width:auto; padding:0 16px; margin-left:auto;">Atualizar</button>
+    </div>
+    <div class="card leads-table-wrap" style="padding:8px;">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>Recebido em</th>
+            <th>Nome</th>
+            <th>Serviço</th>
+            <th>Contato</th>
+            <th>Mensagem</th>
+            <th>Página</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display:none;">Nenhum lead ainda.</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+  'https://anwkavzeweqbfkuxajgl.supabase.co',
+  'sb_publishable_zMY8y2WodoYU3RrR13tLyQ_wqF4YtGI'
+);
+
+const loginView = document.getElementById('login-view');
+const leadsView = document.getElementById('leads-view');
+const logoutBtn = document.getElementById('logout-btn');
+const loginForm = document.getElementById('login-form');
+const loginStatus = document.getElementById('login-status');
+const tbody = document.getElementById('leads-tbody');
+const emptyState = document.getElementById('empty-state');
+const statTotal = document.getElementById('stat-total');
+const statNovo = document.getElementById('stat-novo');
+
+const STATUS_OPTIONS = ['novo', 'contatado', 'fechado', 'perdido'];
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+async function loadLeads() {
+  const { data, error } = await supabase
+    .from('leads')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    tbody.innerHTML = '';
+    emptyState.style.display = 'block';
+    emptyState.textContent = 'Erro ao carregar leads: ' + error.message;
+    return;
+  }
+
+  statTotal.textContent = data.length;
+  statNovo.textContent = data.filter((l) => l.status === 'novo').length;
+
+  if (data.length === 0) {
+    tbody.innerHTML = '';
+    emptyState.style.display = 'block';
+    emptyState.textContent = 'Nenhum lead ainda.';
+    return;
+  }
+  emptyState.style.display = 'none';
+
+  tbody.innerHTML = data.map((lead) => `
+    <tr data-id="${lead.id}">
+      <td>${formatDate(lead.created_at)}</td>
+      <td>${escapeHtml(lead.name)}</td>
+      <td>${escapeHtml(lead.service)}</td>
+      <td>${escapeHtml(lead.contact_method)}<br><span style="color:var(--muted);">${escapeHtml(lead.contact_value)}</span></td>
+      <td style="max-width:220px;">${escapeHtml(lead.message || '—')}</td>
+      <td>${escapeHtml(lead.source_page || '—')}</td>
+      <td>
+        <select data-id="${lead.id}" class="status-select">
+          ${STATUS_OPTIONS.map((s) => `<option value="${s}" ${s === lead.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('.status-select').forEach((sel) => {
+    sel.addEventListener('change', async (e) => {
+      const id = e.target.getAttribute('data-id');
+      const newStatus = e.target.value;
+      await supabase.from('leads').update({ status: newStatus }).eq('id', id);
+      loadLeads();
+    });
+  });
+}
+
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function showLeadsView() {
+  loginView.style.display = 'none';
+  leadsView.style.display = 'block';
+  logoutBtn.style.display = 'block';
+  await loadLeads();
+}
+
+function showLoginView() {
+  loginView.style.display = 'flex';
+  leadsView.style.display = 'none';
+  logoutBtn.style.display = 'none';
+}
+
+const { data: { session } } = await supabase.auth.getSession();
+if (session) {
+  showLeadsView();
+} else {
+  showLoginView();
+}
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  loginStatus.textContent = '';
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    loginStatus.textContent = error.message;
+    return;
+  }
+  showLeadsView();
+});
+
+document.getElementById('signup-btn').addEventListener('click', async () => {
+  loginStatus.textContent = '';
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !password) {
+    loginStatus.textContent = 'Preenche e-mail e senha antes de criar o acesso.';
+    return;
+  }
+  const { error } = await supabase.auth.signUp({ email, password });
+  if (error) {
+    loginStatus.textContent = error.message;
+    return;
+  }
+  loginStatus.style.color = 'var(--accent)';
+  loginStatus.textContent = 'Conta criada. Se pedir confirmação por e-mail, confirma e depois entra normalmente.';
+});
+
+logoutBtn.addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  showLoginView();
+});
+
+document.getElementById('refresh-btn').addEventListener('click', loadLeads);
+</script>
+</body>
+</html>

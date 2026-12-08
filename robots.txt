@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 # IAs de busca e assistentes — liberado explicitamente
 User-agent: GPTBot
