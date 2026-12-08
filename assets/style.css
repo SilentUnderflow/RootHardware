@@ -261,3 +261,36 @@ button { font: inherit; }
 }
 .or-divider::before,
 .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* FAQ accordion */
+.faq-item {
+  padding: 16px 20px;
+}
+.faq-item + .faq-item { margin-top: 10px; }
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15.5px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-item p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.faq-list { display: flex; flex-direction: column; }
