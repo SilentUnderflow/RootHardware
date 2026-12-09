@@ -206,11 +206,12 @@
   </section>
 
   <section id="agendamento" style="padding-bottom:44px; padding-top:0;">
-    <div class="card" style="padding:32px 22px;">
-      <div style="max-width:460px; display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-        <div style="font-size:20px; font-weight:700;" class="i18n" data-pt="Agendar uma visita" data-en="Book a visit">Agendar uma visita</div>
-        <div style="color:var(--muted); font-size:14px;" class="i18n" data-pt="Escolhe o dia e o período que funcionam pra você — a gente confirma o horário certinho depois." data-en="Pick the day and time of day that work for you — we'll confirm the exact time afterward.">Escolhe o dia e o período que funcionam pra você — a gente confirma o horário certinho depois.</div>
+    <div class="card card-form">
+      <div class="card-form-head">
+        <div class="card-form-title i18n" data-pt="Vamos marcar?" data-en="Let's set it up?">Vamos marcar?</div>
+        <div class="card-form-desc i18n" data-pt="Agenda uma visita com dia e período, ou só manda os detalhes — o que for mais rápido pra você." data-en="Book a visit with a day and time of day, or just send the details — whichever's quickest for you.">Agenda uma visita com dia e período, ou só manda os detalhes — o que for mais rápido pra você.</div>
       </div>
+      <div class="form-toggle-group">
       <div class="form-toggle">
         <button type="button" class="btn btn-primary form-toggle-btn">
           <span class="i18n" data-pt="Agendar uma visita" data-en="Book a visit">Agendar uma visita</span>
@@ -265,18 +266,10 @@
           <div class="lead-form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
-    </div>
-  </section>
 
-  <section id="contact-form" style="padding-bottom:44px; padding-top:0;">
-    <div class="card" style="padding:32px 22px;">
-      <div style="max-width:460px; display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-        <div style="font-size:20px; font-weight:700;" class="i18n" data-pt="Prefere não ligar agora?" data-en="Rather not call right now?">Prefere não ligar agora?</div>
-        <div style="color:var(--muted); font-size:14px;" class="i18n" data-pt="Deixa seu nome e o problema — a gente te chama pra combinar o atendimento." data-en="Leave your name and the problem — we'll reach out to arrange the visit.">Deixa seu nome e o problema — a gente te chama pra combinar o atendimento.</div>
-      </div>
       <div class="form-toggle">
-        <button type="button" class="btn btn-primary form-toggle-btn">
-          <span class="i18n" data-pt="Preencher formulário" data-en="Fill in the form">Preencher formulário</span>
+        <button type="button" class="btn btn-ghost form-toggle-btn">
+          <span class="i18n" data-pt="Prefere só mandar mensagem?" data-en="Rather just send a message?">Prefere só mandar mensagem?</span>
         </button>
         <form class="lead-form is-collapsed" data-source-page="/hardware-manutencao/">
           <label>
@@ -318,9 +311,9 @@
           <div class="lead-form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
+      </div>
     </div>
   </section>
-
 
   <footer>
     <div class="mono">root_hardware &copy; 2026</div>

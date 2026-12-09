@@ -200,19 +200,19 @@ footer {
 
 button { font: inherit; }
 
-/* Contact form */
+/* Contact form — kept light and compact so revealing it doesn't feel heavy */
 .lead-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
 }
 .lead-form label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .lead-form input,
@@ -220,11 +220,11 @@ button { font: inherit; }
 .lead-form textarea {
   background: #0a0a0a;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   color: #e8e8e8;
   font: inherit;
-  font-size: 15px;
-  padding: 12px 14px;
+  font-size: 14px;
+  padding: 9px 12px;
   width: 100%;
 }
 .lead-form input:focus,
@@ -233,8 +233,8 @@ button { font: inherit; }
   outline: none;
   border-color: var(--accent);
 }
-.lead-form textarea { resize: vertical; min-height: 70px; }
-.lead-form .btn { margin-top: 4px; }
+.lead-form textarea { resize: vertical; min-height: 58px; }
+.lead-form .btn { margin-top: 2px; padding: 11px 20px; font-size: 14px; }
 .lead-form-status {
   font-size: 13.5px;
   min-height: 18px;
@@ -301,17 +301,34 @@ button { font: inherit; }
 /* Required / optional field markers */
 .req-mark { color: var(--accent); }
 
-/* Collapsible forms: hidden behind a reveal button until the person asks for it */
-.form-toggle { width: 100%; max-width: 420px; }
-.form-toggle-btn { width: 100%; }
+/* Collapsible forms: hidden behind a reveal button until the person asks for it.
+   The card around them is deliberately compact (.card-form) and the reveal is a
+   soft fade + slight scale, not a hard pop, so opening one feels light. */
+.form-toggle { width: 100%; max-width: 380px; }
+.form-toggle-btn { width: 100%; padding: 12px 20px; font-size: 14.5px; }
 @media (min-width: 560px) { .form-toggle-btn { width: auto; } }
 .lead-form.is-collapsed { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .lead-form.is-revealing { animation: formReveal 0.35s ease; }
+  .lead-form.is-revealing { animation: formReveal 0.4s cubic-bezier(.16,.8,.4,1); transform-origin: top; }
 }
 @keyframes formReveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cards that wrap a reveal-form: lighter padding than a generic content card,
+   and tighter heading so the whole block reads as a small, delicate ask. */
+.card-form { padding: 24px 20px; }
+.card-form-head { max-width: 440px; display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.card-form-title { font-size: 17px; font-weight: 700; }
+.card-form-desc { color: var(--muted); font-size: 13.5px; }
+
+/* Two reveal-forms side by side in one card (e.g. "book a visit" / "send a
+   message"), instead of stacking two full cards with the same heading pattern. */
+.form-toggle-group { display: flex; flex-direction: column; gap: 22px; }
+@media (min-width: 640px) {
+  .form-toggle-group { flex-direction: row; align-items: flex-start; gap: 32px; }
+  .form-toggle-group > .form-toggle { flex: 1; }
 }
 
 /* Scroll-reveal entrance, applied via JS (assets/motion.js); plain .card/.svc
