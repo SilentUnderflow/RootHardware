@@ -2,8 +2,8 @@
 // Shared by every page under /conta/. Loaded as a module (imports supabase-js).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://anwkavzeweqbfkuxajgl.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_zMY8y2WodoYU3RrR13tLyQ_wqF4YtGI';
+const SUPABASE_URL = 'https://gajohipwceotdshtjrna.supabase.co';
+const SUPABASE_KEY = 'sb_publishable__wk5MsnEub-WgUoCyTopug_U43D-Nml';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
