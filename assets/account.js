@@ -61,8 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const name = signupForm.querySelector('[name="name"]').value.trim();
       const email = signupForm.querySelector('[name="email"]').value.trim();
       const password = signupForm.querySelector('[name="password"]').value;
-      if (password.length < 6) {
-        setFormStatus(status, 'err', lang === 'en' ? 'Password needs at least 6 characters.' : 'A senha precisa ter pelo menos 6 caracteres.');
+      if (password.length < 8) {
+        setFormStatus(status, 'err', lang === 'en' ? 'Password needs at least 8 characters.' : 'A senha precisa ter pelo menos 8 caracteres.');
         return;
       }
       setFormStatus(status, '', lang === 'en' ? 'Creating account...' : 'Criando conta...');
@@ -118,8 +118,8 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       const lang = currentLang();
       const password = resetForm.querySelector('[name="password"]').value;
-      if (password.length < 6) {
-        setFormStatus(status, 'err', lang === 'en' ? 'Password needs at least 6 characters.' : 'A senha precisa ter pelo menos 6 caracteres.');
+      if (password.length < 8) {
+        setFormStatus(status, 'err', lang === 'en' ? 'Password needs at least 8 characters.' : 'A senha precisa ter pelo menos 8 caracteres.');
         return;
       }
       setFormStatus(status, '', lang === 'en' ? 'Saving...' : 'Salvando...');

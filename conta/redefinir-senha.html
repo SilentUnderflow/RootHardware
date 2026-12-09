@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 <script src="../assets/reload-top.js"></script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -35,7 +36,7 @@
     <form id="reset-form" class="lead-form">
       <label>
         <span class="i18n" data-pt="Nova senha" data-en="New password">Nova senha</span>
-        <input type="password" name="password" required minlength="6" placeholder="mínimo 6 caracteres">
+        <input type="password" name="password" required minlength="8" placeholder="mínimo 8 caracteres">
       </label>
       <button type="submit" class="btn btn-primary i18n" data-pt="Salvar nova senha" data-en="Save new password">Salvar nova senha</button>
       <div class="lead-form-status" role="status" aria-live="polite"></div>
