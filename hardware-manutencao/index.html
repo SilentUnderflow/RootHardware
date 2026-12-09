@@ -89,6 +89,7 @@
       <div class="navlinks">
         <a href="#services" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="serviços" data-en="services">serviços</a>
         <a href="#experience" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="experiência" data-en="experience">experiência</a>
+        <a href="#agendamento" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="agendar" data-en="book a visit">agendar</a>
         <a href="#contact" class="mono i18n" style="font-size: 13px; color:#999;" data-pt="contato" data-en="contact">contato</a>
       </div>
       <div class="lang-toggle" role="group" aria-label="Idioma / Language">
@@ -204,6 +205,64 @@
     </div>
   </section>
 
+  <section id="agendamento" style="padding-bottom:44px; padding-top:0;">
+    <div class="card" style="padding:32px 22px;">
+      <div style="max-width:460px; display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+        <div style="font-size:20px; font-weight:700;" class="i18n" data-pt="Agendar uma visita" data-en="Book a visit">Agendar uma visita</div>
+        <div style="color:var(--muted); font-size:14px;" class="i18n" data-pt="Escolhe o dia e o período que funcionam pra você — a gente confirma o horário certinho depois." data-en="Pick the day and time of day that work for you — we'll confirm the exact time afterward.">Escolhe o dia e o período que funcionam pra você — a gente confirma o horário certinho depois.</div>
+      </div>
+      <form class="lead-form booking-form" data-source-page="/hardware-manutencao/">
+        <label>
+          <span class="i18n" data-pt="Nome" data-en="Name">Nome</span>
+          <input type="text" name="name" required data-placeholder-pt="Seu nome" data-placeholder-en="Your name" placeholder="Seu nome">
+        </label>
+        <label>
+          <span class="i18n" data-pt="O que precisa ser feito?" data-en="What needs doing?">O que precisa ser feito?</span>
+          <select name="service" required>
+            <option value="Manutenção de hardware" data-pt="Manutenção de hardware (limpeza/diagnóstico/conserto)" data-en="Hardware maintenance (cleaning/diagnostics/repair)" selected>Manutenção de hardware (limpeza/diagnóstico/conserto)</option>
+            <option value="Suporte de TI" data-pt="Suporte de TI" data-en="IT support">Suporte de TI</option>
+            <option value="Outro / ainda não sei" data-pt="Outro / ainda não sei" data-en="Other / not sure yet">Outro / ainda não sei</option>
+          </select>
+        </label>
+        <label>
+          <span class="i18n" data-pt="Melhor dia" data-en="Best day">Melhor dia</span>
+          <input type="date" name="preferred_date" required>
+        </label>
+        <label>
+          <span class="i18n" data-pt="Melhor período" data-en="Best time of day">Melhor período</span>
+          <select name="preferred_period" required>
+            <option value="manha" data-pt="Manhã" data-en="Morning">Manhã</option>
+            <option value="tarde" data-pt="Tarde" data-en="Afternoon">Tarde</option>
+            <option value="noite" data-pt="Noite" data-en="Evening">Noite</option>
+          </select>
+        </label>
+        <label>
+          <span class="i18n" data-pt="Cidade / bairro do atendimento" data-en="City / neighborhood for the visit">Cidade / bairro do atendimento</span>
+          <input type="text" name="address_area" required data-placeholder-pt="Ex.: São José dos Campos, Jardim..." data-placeholder-en="E.g.: São José dos Campos, neighborhood..." placeholder="Ex.: São José dos Campos, Jardim...">
+        </label>
+        <label>
+          <span class="i18n" data-pt="Como prefere ser chamado?" data-en="How should we reach you?">Como prefere ser chamado?</span>
+          <select name="contact_method" required>
+            <option value="WhatsApp" data-pt="WhatsApp" data-en="WhatsApp">WhatsApp</option>
+            <option value="E-mail" data-pt="E-mail" data-en="Email">E-mail</option>
+            <option value="Instagram (DM)" data-pt="Instagram (DM)" data-en="Instagram (DM)">Instagram (DM)</option>
+            <option value="Ligação / telefone" data-pt="Ligação / telefone" data-en="Phone call">Ligação / telefone</option>
+          </select>
+        </label>
+        <label>
+          <span class="i18n" data-pt="WhatsApp, e-mail, @ do Instagram ou telefone" data-en="WhatsApp, email, Instagram handle or phone">WhatsApp, e-mail, @ do Instagram ou telefone</span>
+          <input type="text" name="contact_value" required data-placeholder-pt="Seu contato" data-placeholder-en="Your contact info" placeholder="Seu contato">
+        </label>
+        <label>
+          <span class="i18n" data-pt="Detalhes (opcional)" data-en="Details (optional)">Detalhes (opcional)</span>
+          <textarea name="notes" rows="3" data-placeholder-pt="Conta rapidamente o que está acontecendo" data-placeholder-en="Briefly tell us what's going on" placeholder="Conta rapidamente o que está acontecendo"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary i18n" data-pt="Agendar" data-en="Book visit">Agendar</button>
+        <div class="lead-form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
   <section id="contact-form" style="padding-bottom:44px; padding-top:0;">
     <div class="card" style="padding:32px 22px;">
       <div style="max-width:460px; display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
@@ -263,5 +322,6 @@
 <script src="../assets/copy.js"></script>
 <script src="../assets/i18n.js"></script>
 <script type="module" src="../assets/contact-form.js"></script>
+<script type="module" src="../assets/scheduling.js"></script>
 </body>
 </html>
