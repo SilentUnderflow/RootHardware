@@ -12,17 +12,27 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // No custom domain yet — update this (and the Supabase Auth redirect-URL
-// allowlist, and the webhook's view of things) once there is one.
+// allowlist, and the webhook's view of things, and ALLOWED_ORIGIN below)
+// once there is one.
 const SITE_URL = "https://silentunderflow.github.io/RootHardware";
+// Origin header browsers send is scheme+host+port only, no path.
+const ALLOWED_ORIGIN = "https://silentunderflow.github.io";
 
 // cents, in the currency given — the only prices this function will ever charge.
 const PRICES: Record<string, { amount: number; currency: string; label: string }> = {
   "Landing Page": { amount: 30000, currency: "usd", label: "Landing Page — Root Hardware" },
 };
 
+// How many pending orders one user can rack up in a short window before we
+// start saying no — a cheap guard against someone hammering this endpoint
+// (each call also hits the Stripe API and writes a DB row).
+const MAX_PENDING_PER_WINDOW = 5;
+const WINDOW_MINUTES = 5;
+
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Vary": "Origin",
 };
 
 function json(body: unknown, status = 200) {
@@ -36,13 +46,16 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+  if (req.method !== "POST") {
+    return json({ error: "Método não permitido." }, 405);
+  }
 
   const STRIPE_SECRET_KEY = Deno.env.get("STRIPE_SECRET_KEY");
   if (!STRIPE_SECRET_KEY) {
     return json({ error: "Stripe ainda não está configurado neste projeto (falta STRIPE_SECRET_KEY)." }, 500);
   }
 
-  let service: string | undefined;
+  let service: unknown;
   try {
     const body = await req.json();
     service = body?.service;
@@ -50,7 +63,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Corpo da requisição inválido." }, 400);
   }
 
-  const price = service ? PRICES[service] : undefined;
+  const price = typeof service === "string" ? PRICES[service] : undefined;
   if (!price) {
     return json({ error: "Serviço inválido ou ainda não disponível pra compra online." }, 400);
   }
@@ -77,6 +90,21 @@ Deno.serve(async (req: Request) => {
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
+
+  // Basic abuse guard: don't let one account spin up unlimited pending
+  // orders (and unlimited Stripe sessions) in a short window.
+  const windowStart = new Date(Date.now() - WINDOW_MINUTES * 60 * 1000).toISOString();
+  const { count: pendingCount, error: countError } = await adminClient
+    .from("orders")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("status", "pendente")
+    .gte("created_at", windowStart);
+  if (countError) {
+    console.error("pending-order count failed", countError);
+  } else if ((pendingCount ?? 0) >= MAX_PENDING_PER_WINDOW) {
+    return json({ error: "Muitos pedidos pendentes seguidos. Espera alguns minutos e tenta de novo." }, 429);
+  }
 
   const { data: order, error: insertError } = await adminClient
     .from("orders")
