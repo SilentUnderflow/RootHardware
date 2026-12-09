@@ -11,7 +11,7 @@ const MESSAGES = {
   sending: { pt: 'Enviando...', en: 'Sending...' },
   ok: { pt: 'Recebido! A gente te chama em breve.', en: "Got it! We'll reach out soon." },
   err: { pt: 'Não deu pra enviar agora. Tenta de novo ou chama no WhatsApp.', en: "Couldn't send right now. Try again or message us on WhatsApp." },
-  missing: { pt: 'Preenche nome, serviço e um jeito de te chamar.', en: 'Fill in your name, service and a way to reach you.' },
+  missing: { pt: 'Preenche seu nome e um jeito de te chamar.', en: 'Fill in your name and a way to reach you.' },
 };
 
 function currentLang() {
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const message = form.querySelector('[name="message"]') ? form.querySelector('[name="message"]').value.trim() : '';
       const source_page = form.getAttribute('data-source-page') || window.location.pathname;
 
-      if (!name || !service || !contact_value) {
+      if (!name || !contact_value) {
         setStatus(status, 'err', MESSAGES.missing[lang]);
         return;
       }

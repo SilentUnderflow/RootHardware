@@ -105,7 +105,7 @@
       <h1 class="i18n" data-pt="Suporte de TI que entende de verdade o que está errado." data-en="IT support that actually understands what's wrong.">Suporte de TI que entende de verdade o que está errado.</h1>
       <p style="margin:0; font-size:16px; line-height:1.6; color:var(--muted); max-width:540px;" class="i18n" data-pt="Suporte remoto ou presencial pra pequenos negócios e redes residenciais — com um técnico com experiência real em hardware e redes, não um script de call center." data-en="Remote or on-site support for small businesses and home networks — from a technician with real hands-on hardware and networking experience, not a call-center script.">Suporte remoto ou presencial pra pequenos negócios e redes residenciais — com um técnico com experiência real em hardware e redes, não um script de call center.</p>
       <div class="cta-row">
-        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary i18n" data-pt="Pedir suporte" data-en="Request support">Pedir suporte</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary pulse i18n" data-pt="Pedir suporte" data-en="Request support">Pedir suporte</a>
         <a href="https://instagram.com/root.hardware" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">@root.hardware</a>
       </div>
     </div>
@@ -191,45 +191,50 @@
         <div style="font-size:20px; font-weight:700;" class="i18n" data-pt="Prefere não ligar agora?" data-en="Rather not call right now?">Prefere não ligar agora?</div>
         <div style="color:var(--muted); font-size:14px;" class="i18n" data-pt="Deixa seu nome e o que está acontecendo — a gente te chama pra ajudar." data-en="Leave your name and what's going on — we'll reach out to help.">Deixa seu nome e o que está acontecendo — a gente te chama pra ajudar.</div>
       </div>
-      <form class="lead-form" data-source-page="/suporte-ti/">
-        <label>
-          <span class="i18n" data-pt="Nome" data-en="Name">Nome</span>
-          <input type="text" name="name" required data-placeholder-pt="Seu nome" data-placeholder-en="Your name" placeholder="Seu nome">
-        </label>
-        <label>
-          <span class="i18n" data-pt="Serviço desejado" data-en="Service you want">Serviço desejado</span>
-          <select name="service" required>
-            <option value="Landing Page" data-pt="Landing Page" data-en="Landing Page">Landing Page</option>
-            <option value="Aplicativo Web" data-pt="Aplicativo Web" data-en="Web App">Aplicativo Web</option>
-            <option value="Aplicativo Desktop (.exe)" data-pt="Aplicativo Desktop (.exe)" data-en="Desktop App (.exe)">Aplicativo Desktop (.exe)</option>
-            <option value="App Android" data-pt="App Android" data-en="Android App">App Android</option>
-            <option value="App iOS" data-pt="App iOS" data-en="iOS App">App iOS</option>
-            <option value="Sistema sob medida" data-pt="Sistema sob medida" data-en="Custom system">Sistema sob medida</option>
-            <option value="Manutenção de hardware" data-pt="Manutenção de hardware" data-en="Hardware maintenance">Manutenção de hardware</option>
-            <option value="Suporte de TI" data-pt="Suporte de TI" data-en="IT support" selected>Suporte de TI</option>
-            <option value="Outro / ainda não sei" data-pt="Outro / ainda não sei" data-en="Other / not sure yet">Outro / ainda não sei</option>
-          </select>
-        </label>
-        <label>
-          <span class="i18n" data-pt="Como prefere ser chamado?" data-en="How should we reach you?">Como prefere ser chamado?</span>
-          <select name="contact_method" required>
-            <option value="WhatsApp" data-pt="WhatsApp" data-en="WhatsApp">WhatsApp</option>
-            <option value="E-mail" data-pt="E-mail" data-en="Email">E-mail</option>
-            <option value="Instagram (DM)" data-pt="Instagram (DM)" data-en="Instagram (DM)">Instagram (DM)</option>
-            <option value="Ligação / telefone" data-pt="Ligação / telefone" data-en="Phone call">Ligação / telefone</option>
-          </select>
-        </label>
-        <label>
-          <span class="i18n" data-pt="WhatsApp, e-mail, @ do Instagram ou telefone" data-en="WhatsApp, email, Instagram handle or phone">WhatsApp, e-mail, @ do Instagram ou telefone</span>
-          <input type="text" name="contact_value" required data-placeholder-pt="Seu contato" data-placeholder-en="Your contact info" placeholder="Seu contato">
-        </label>
-        <label>
-          <span class="i18n" data-pt="Mensagem (opcional)" data-en="Message (optional)">Mensagem (opcional)</span>
-          <textarea name="message" rows="3" data-placeholder-pt="Conta rapidamente o que você precisa" data-placeholder-en="Briefly tell us what you need" placeholder="Conta rapidamente o que você precisa"></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary i18n" data-pt="Enviar" data-en="Send">Enviar</button>
-        <div class="lead-form-status" role="status" aria-live="polite"></div>
-      </form>
+      <div class="form-toggle">
+        <button type="button" class="btn btn-primary form-toggle-btn">
+          <span class="i18n" data-pt="Preencher formulário" data-en="Fill in the form">Preencher formulário</span>
+        </button>
+        <form class="lead-form is-collapsed" data-source-page="/suporte-ti/">
+          <label>
+            <span class="field-label"><span class="i18n" data-pt="Nome" data-en="Name">Nome</span><span class="req-mark" aria-hidden="true"> *</span></span>
+            <input type="text" name="name" required data-placeholder-pt="Seu nome" data-placeholder-en="Your name" placeholder="Seu nome">
+          </label>
+          <label>
+            <span class="i18n" data-pt="Serviço desejado (opcional)" data-en="Service you want (optional)">Serviço desejado (opcional)</span>
+            <select name="service">
+              <option value="Landing Page" data-pt="Landing Page" data-en="Landing Page">Landing Page</option>
+              <option value="Aplicativo Web" data-pt="Aplicativo Web" data-en="Web App">Aplicativo Web</option>
+              <option value="Aplicativo Desktop (.exe)" data-pt="Aplicativo Desktop (.exe)" data-en="Desktop App (.exe)">Aplicativo Desktop (.exe)</option>
+              <option value="App Android" data-pt="App Android" data-en="Android App">App Android</option>
+              <option value="App iOS" data-pt="App iOS" data-en="iOS App">App iOS</option>
+              <option value="Sistema sob medida" data-pt="Sistema sob medida" data-en="Custom system">Sistema sob medida</option>
+              <option value="Manutenção de hardware" data-pt="Manutenção de hardware" data-en="Hardware maintenance">Manutenção de hardware</option>
+              <option value="Suporte de TI" data-pt="Suporte de TI" data-en="IT support" selected>Suporte de TI</option>
+              <option value="Outro / ainda não sei" data-pt="Outro / ainda não sei" data-en="Other / not sure yet">Outro / ainda não sei</option>
+            </select>
+          </label>
+          <label>
+            <span class="i18n" data-pt="Como prefere ser chamado? (opcional)" data-en="How should we reach you? (optional)">Como prefere ser chamado? (opcional)</span>
+            <select name="contact_method">
+              <option value="WhatsApp" data-pt="WhatsApp" data-en="WhatsApp">WhatsApp</option>
+              <option value="E-mail" data-pt="E-mail" data-en="Email">E-mail</option>
+              <option value="Instagram (DM)" data-pt="Instagram (DM)" data-en="Instagram (DM)">Instagram (DM)</option>
+              <option value="Ligação / telefone" data-pt="Ligação / telefone" data-en="Phone call">Ligação / telefone</option>
+            </select>
+          </label>
+          <label>
+            <span class="field-label"><span class="i18n" data-pt="WhatsApp, e-mail, @ do Instagram ou telefone" data-en="WhatsApp, email, Instagram handle or phone">WhatsApp, e-mail, @ do Instagram ou telefone</span><span class="req-mark" aria-hidden="true"> *</span></span>
+            <input type="text" name="contact_value" required data-placeholder-pt="Seu contato" data-placeholder-en="Your contact info" placeholder="Seu contato">
+          </label>
+          <label>
+            <span class="i18n" data-pt="Mensagem (opcional)" data-en="Message (optional)">Mensagem (opcional)</span>
+            <textarea name="message" rows="3" data-placeholder-pt="Conta rapidamente o que você precisa" data-placeholder-en="Briefly tell us what you need" placeholder="Conta rapidamente o que você precisa"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary i18n" data-pt="Enviar" data-en="Send">Enviar</button>
+          <div class="lead-form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -243,6 +248,7 @@
 <script src="../assets/particles.js"></script>
 <script src="../assets/copy.js"></script>
 <script src="../assets/i18n.js"></script>
+<script src="../assets/motion.js"></script>
 <script type="module" src="../assets/contact-form.js"></script>
 </body>
 </html>

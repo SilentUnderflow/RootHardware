@@ -295,3 +295,51 @@ button { font: inherit; }
   margin: 12px 0 0;
 }
 .faq-list { display: flex; flex-direction: column; }
+.faq-item summary { transition: color 0.15s ease; }
+.faq-item:hover summary { color: var(--accent); }
+
+/* Required / optional field markers */
+.req-mark { color: var(--accent); }
+
+/* Collapsible forms: hidden behind a reveal button until the person asks for it */
+.form-toggle { width: 100%; max-width: 420px; }
+.form-toggle-btn { width: 100%; }
+@media (min-width: 560px) { .form-toggle-btn { width: auto; } }
+.lead-form.is-collapsed { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lead-form.is-revealing { animation: formReveal 0.35s ease; }
+}
+@keyframes formReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-reveal entrance, applied via JS (assets/motion.js); plain .card/.svc
+   without the data-reveal attribute (JS disabled, or reduced motion) are unaffected. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-reveal].in-view { opacity: 1; transform: translateY(0); }
+
+/* Terminal: blinking cursor after the last line, for a bit of life in the hero */
+@media (prefers-reduced-motion: no-preference) {
+  .term.mono > div:last-child::after {
+    content: "\2588";
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--accent);
+    animation: cursorBlink 1s step-end infinite;
+  }
+}
+@keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Subtle breathing glow on the main hero CTA */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary.pulse { animation: ctaPulse 2.6s ease-in-out infinite; }
+}
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(57, 255, 141, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(57, 255, 141, 0); }
+}
