@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Hardware — Nova senha</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { padding: 24px 0 60px; }
+  .account-wrap { max-width: 1000px; margin: 0 auto; padding: 0 18px; }
+  .account-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .account-card { max-width: 380px; margin: 60px auto 0; padding: 32px 24px; display:flex; flex-direction:column; gap:14px; }
+</style>
+</head>
+<body>
+<div class="account-wrap">
+  <div class="account-header">
+    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware</a>
+    <div class="lang-toggle mono" style="display:flex; gap:6px;">
+      <button data-lang-btn="pt" class="active" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--accent); font:inherit; font-size:12px; padding:4px 9px; cursor:pointer;">PT</button>
+      <button data-lang-btn="en" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--muted); font:inherit; font-size:12px; padding:4px 9px; cursor:pointer;">EN</button>
+    </div>
+  </div>
+
+  <div class="card account-card">
+    <div style="font-size:18px; font-weight:700;" class="i18n" data-pt="Escolher nova senha" data-en="Choose a new password">Escolher nova senha</div>
+    <div style="color:var(--muted); font-size:13px;" class="i18n" data-pt="Veio pelo link que te mandamos por e-mail." data-en="You got here from the link we e-mailed you.">Veio pelo link que te mandamos por e-mail.</div>
+    <form id="reset-form" class="lead-form">
+      <label>
+        <span class="i18n" data-pt="Nova senha" data-en="New password">Nova senha</span>
+        <input type="password" name="password" required minlength="6" placeholder="mínimo 6 caracteres">
+      </label>
+      <button type="submit" class="btn btn-primary i18n" data-pt="Salvar nova senha" data-en="Save new password">Salvar nova senha</button>
+      <div class="lead-form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/i18n.js"></script>
+<script type="module" src="../assets/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Hardware — Fechar pedido</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { padding: 24px 0 60px; }
+  .checkout-wrap { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+  .checkout-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .service-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .service-option.disabled { opacity: 0.45; cursor: not-allowed; }
+  .service-option input { accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
+  .service-option .price { margin-left: auto; font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 14px; }
+  #orders-empty { color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="checkout-wrap">
+  <div class="checkout-header">
+    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware</a>
+    <div style="display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted);">
+      <span id="account-email"></span>
+      <button data-account-logout class="btn btn-ghost" style="width:auto; padding:7px 14px; min-height:auto;" >
+        <span class="i18n" data-pt="Sair" data-en="Sign out">Sair</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="checkout-banner" class="lead-form-status" style="margin-bottom:12px;"></div>
+
+  <div class="card" style="padding:28px 24px; margin-bottom:20px;">
+    <div style="font-size:20px; font-weight:700; margin-bottom:6px;" class="i18n" data-pt="Fechar seu pedido" data-en="Place your order">Fechar seu pedido</div>
+    <div style="color:var(--muted); font-size:14px; margin-bottom:20px;" class="i18n" data-pt="Escolha o serviço e pague com cartão, de onde você estiver." data-en="Choose the service and pay by card, from wherever you are.">Escolha o serviço e pague com cartão, de onde você estiver.</div>
+
+    <form id="checkout-form" style="display:flex; flex-direction:column; gap:10px;">
+      <label class="service-option">
+        <input type="radio" name="service" value="Landing Page" checked>
+        <span class="i18n" data-pt="Landing Page — 1 página, até 2 revisões, 3-5 dias úteis" data-en="Landing Page — 1 page, up to 2 revisions, 3-5 business days">Landing Page — 1 página, até 2 revisões, 3-5 dias úteis</span>
+        <span class="price">$300</span>
+      </label>
+      <label class="service-option disabled">
+        <input type="radio" name="service" value="Aplicativo Web" disabled>
+        <span class="i18n" data-pt="Aplicativo Web (em breve)" data-en="Web App (coming soon)">Aplicativo Web (em breve)</span>
+      </label>
+      <label class="service-option disabled">
+        <input type="radio" name="service" value="Manutenção de hardware" disabled>
+        <span class="i18n" data-pt="Manutenção de hardware (em breve)" data-en="Hardware maintenance (coming soon)">Manutenção de hardware (em breve)</span>
+      </label>
+      <label class="service-option disabled">
+        <input type="radio" name="service" value="Suporte de TI" disabled>
+        <span class="i18n" data-pt="Suporte de TI (em breve)" data-en="IT support (coming soon)">Suporte de TI (em breve)</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary i18n" style="margin-top:8px;" data-pt="Pagar com cartão" data-en="Pay with card">Pagar com cartão</button>
+      <div class="lead-form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div>
+    <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:10px;" class="i18n" data-pt="Seus pedidos" data-en="Your orders">Seus pedidos</div>
+    <div id="orders-list"></div>
+    <div id="orders-empty" class="i18n" data-pt="Você ainda não tem pedidos." data-en="You don't have any orders yet.">Você ainda não tem pedidos.</div>
+  </div>
+</div>
+<script src="../assets/i18n.js"></script>
+<script type="module" src="../assets/checkout.js"></script>
+</body>
+</html>

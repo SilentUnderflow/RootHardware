@@ -44,7 +44,6 @@
       <input type="email" id="login-email" placeholder="E-mail" required style="background:#0a0a0a; border:1px solid var(--border); border-radius:10px; color:#e8e8e8; font:inherit; font-size:15px; padding:12px 14px;">
       <input type="password" id="login-password" placeholder="Senha" required style="background:#0a0a0a; border:1px solid var(--border); border-radius:10px; color:#e8e8e8; font:inherit; font-size:15px; padding:12px 14px;">
       <button type="submit" class="btn btn-primary">Entrar</button>
-      <button type="button" id="signup-btn" class="btn btn-ghost">Criar acesso (primeira vez)</button>
       <div id="login-status" style="font-size:13px; min-height:18px; color:#ff6b6b;"></div>
     </form>
   </div>
@@ -299,23 +298,6 @@ loginForm.addEventListener('submit', async (e) => {
     return;
   }
   showLeadsView();
-});
-
-document.getElementById('signup-btn').addEventListener('click', async () => {
-  loginStatus.textContent = '';
-  const email = document.getElementById('login-email').value.trim();
-  const password = document.getElementById('login-password').value;
-  if (!email || !password) {
-    loginStatus.textContent = 'Preenche e-mail e senha antes de criar o acesso.';
-    return;
-  }
-  const { error } = await supabase.auth.signUp({ email, password });
-  if (error) {
-    loginStatus.textContent = error.message;
-    return;
-  }
-  loginStatus.style.color = 'var(--accent)';
-  loginStatus.textContent = 'Conta criada. Se pedir confirmação por e-mail, confirma e depois entra normalmente.';
 });
 
 logoutBtn.addEventListener('click', async () => {

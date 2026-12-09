@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Hardware — Criar conta</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { padding: 24px 0 60px; }
+  .account-wrap { max-width: 1000px; margin: 0 auto; padding: 0 18px; }
+  .account-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .account-card { max-width: 380px; margin: 60px auto 0; padding: 32px 24px; display:flex; flex-direction:column; gap:14px; }
+  .account-links { display:flex; flex-direction:column; gap:8px; font-size:13.5px; text-align:center; margin-top:4px; }
+  .account-links a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="account-wrap">
+  <div class="account-header">
+    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware</a>
+    <div class="lang-toggle mono" style="display:flex; gap:6px;">
+      <button data-lang-btn="pt" class="active" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--accent); font:inherit; font-size:12px; padding:4px 9px; cursor:pointer;">PT</button>
+      <button data-lang-btn="en" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--muted); font:inherit; font-size:12px; padding:4px 9px; cursor:pointer;">EN</button>
+    </div>
+  </div>
+
+  <div class="card account-card">
+    <div style="font-size:18px; font-weight:700;" class="i18n" data-pt="Criar conta" data-en="Create account">Criar conta</div>
+    <div style="color:var(--muted); font-size:13px;" class="i18n" data-pt="Só pra fechar seu pedido e pagar online." data-en="Just to place your order and pay online.">Só pra fechar seu pedido e pagar online.</div>
+    <form id="signup-form" class="lead-form">
+      <label>
+        <span class="i18n" data-pt="Nome" data-en="Name">Nome</span>
+        <input type="text" name="name" required placeholder="Seu nome">
+      </label>
+      <label>
+        <span class="i18n" data-pt="E-mail" data-en="Email">E-mail</span>
+        <input type="email" name="email" required placeholder="voce@email.com">
+      </label>
+      <label>
+        <span class="i18n" data-pt="Senha" data-en="Password">Senha</span>
+        <input type="password" name="password" required minlength="6" placeholder="mínimo 6 caracteres">
+      </label>
+      <button type="submit" class="btn btn-primary i18n" data-pt="Criar conta" data-en="Create account">Criar conta</button>
+      <div class="lead-form-status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="account-links">
+      <a href="index.html" class="i18n" data-pt="Já tenho conta — entrar" data-en="I already have an account — sign in">Já tenho conta — entrar</a>
+    </div>
+  </div>
+</div>
+<script src="../assets/i18n.js"></script>
+<script type="module" src="../assets/account.js"></script>
+</body>
+</html>
