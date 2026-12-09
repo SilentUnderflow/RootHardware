@@ -1,5 +1,6 @@
-// Root Hardware — lead capture form, writes straight to Supabase (table: leads).
-// Loaded as a module so we can import supabase-js from the CDN.
+// Root Hardware — lead capture form. Submits through the submit-lead Edge
+// Function (rate-limited by IP server-side), not a direct table insert —
+// anon no longer has INSERT on public.leads at all.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://gajohipwceotdshtjrna.supabase.co';
@@ -11,6 +12,7 @@ const MESSAGES = {
   sending: { pt: 'Enviando...', en: 'Sending...' },
   ok: { pt: 'Recebido! A gente te chama em breve.', en: "Got it! We'll reach out soon." },
   err: { pt: 'Não deu pra enviar agora. Tenta de novo ou chama no WhatsApp.', en: "Couldn't send right now. Try again or message us on WhatsApp." },
+  limited: { pt: 'Muitos envios seguidos. Espera um pouco e tenta de novo.', en: 'Too many submissions in a row. Wait a bit and try again.' },
   missing: { pt: 'Preenche seu nome e um jeito de te chamar.', en: 'Fill in your name and a way to reach you.' },
 };
 
@@ -47,19 +49,22 @@ document.addEventListener('DOMContentLoaded', function () {
       submitBtn.disabled = true;
       setStatus(status, '', MESSAGES.sending[lang]);
 
-      const { error } = await supabase.from('leads').insert({
-        name: name,
-        service: service,
-        contact_method: contact_method,
-        contact_value: contact_value,
-        message: message || null,
-        source_page: source_page,
+      const { data, error } = await supabase.functions.invoke('submit-lead', {
+        body: {
+          name: name,
+          service: service,
+          contact_method: contact_method,
+          contact_value: contact_value,
+          message: message || null,
+          source_page: source_page,
+        },
       });
 
       submitBtn.disabled = false;
 
-      if (error) {
-        setStatus(status, 'err', MESSAGES.err[lang]);
+      if (error || !data || !data.ok) {
+        const status429 = error && error.context && error.context.status === 429;
+        setStatus(status, 'err', status429 ? MESSAGES.limited[lang] : MESSAGES.err[lang]);
         return;
       }
 
