@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Root Hardware — Painel de leads</title>
+<title>Root Hardware — Painel</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -24,12 +24,16 @@
   .tag.contatado { color: #ffd166; border-color: rgba(255,209,102,0.35); }
   .tag.fechado { color: #6ec6ff; border-color: rgba(110,198,255,0.35); }
   .tag.perdido { color: #888; }
+  .admin-tabs { display:flex; gap:8px; margin-bottom:18px; }
+  .admin-tabs button { background:transparent; border:1px solid var(--border); border-radius:10px; color:var(--muted); font:inherit; font-size:13px; font-weight:600; padding:8px 16px; cursor:pointer; }
+  .admin-tabs button.active { color:var(--accent); border-color: rgba(57,255,141,0.35); }
+  .tag.manha, .tag.tarde, .tag.noite { color: #6ec6ff; border-color: rgba(110,198,255,0.35); }
 </style>
 </head>
 <body>
 <div class="admin-wrap">
   <div class="admin-header">
-    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware <span style="color:var(--muted); font-weight:400; font-size:13px;">/ leads</span></a>
+    <a href="../" class="mono display" style="font-size:16px; font-weight:700;">root<span style="color:var(--accent);">_</span>hardware <span style="color:var(--muted); font-weight:400; font-size:13px;">/ painel</span></a>
     <button id="logout-btn" class="btn btn-ghost" style="display:none; width:auto; padding:8px 16px; min-height:auto;">Sair</button>
   </div>
 
@@ -46,33 +50,72 @@
   </div>
 
   <div id="leads-view" style="display:none;">
-    <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
-      <div class="card" style="padding:14px 18px;">
-        <div class="mono" style="font-size:22px; font-weight:700; color:var(--accent);" id="stat-total">0</div>
-        <div style="font-size:12px; color:var(--muted);">total</div>
-      </div>
-      <div class="card" style="padding:14px 18px;">
-        <div class="mono" style="font-size:22px; font-weight:700;" id="stat-novo">0</div>
-        <div style="font-size:12px; color:var(--muted);">novos</div>
-      </div>
-      <button id="refresh-btn" class="btn btn-ghost" style="width:auto; padding:0 16px; margin-left:auto;">Atualizar</button>
+    <div class="admin-tabs">
+      <button type="button" id="tab-leads-btn" class="active">Leads</button>
+      <button type="button" id="tab-appointments-btn">Agendamentos</button>
     </div>
-    <div class="card leads-table-wrap" style="padding:8px;">
-      <table class="leads-table">
-        <thead>
-          <tr>
-            <th>Recebido em</th>
-            <th>Nome</th>
-            <th>Serviço</th>
-            <th>Contato</th>
-            <th>Mensagem</th>
-            <th>Página</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="leads-tbody"></tbody>
-      </table>
-      <div id="empty-state" class="empty-state" style="display:none;">Nenhum lead ainda.</div>
+
+    <div id="tab-leads">
+      <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
+        <div class="card" style="padding:14px 18px;">
+          <div class="mono" style="font-size:22px; font-weight:700; color:var(--accent);" id="stat-total">0</div>
+          <div style="font-size:12px; color:var(--muted);">total</div>
+        </div>
+        <div class="card" style="padding:14px 18px;">
+          <div class="mono" style="font-size:22px; font-weight:700;" id="stat-novo">0</div>
+          <div style="font-size:12px; color:var(--muted);">novos</div>
+        </div>
+        <button id="refresh-btn" class="btn btn-ghost" style="width:auto; padding:0 16px; margin-left:auto;">Atualizar</button>
+      </div>
+      <div class="card leads-table-wrap" style="padding:8px;">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>Recebido em</th>
+              <th>Nome</th>
+              <th>Serviço</th>
+              <th>Contato</th>
+              <th>Mensagem</th>
+              <th>Página</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" style="display:none;">Nenhum lead ainda.</div>
+      </div>
+    </div>
+
+    <div id="tab-appointments" style="display:none;">
+      <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
+        <div class="card" style="padding:14px 18px;">
+          <div class="mono" style="font-size:22px; font-weight:700; color:var(--accent);" id="stat-appt-total">0</div>
+          <div style="font-size:12px; color:var(--muted);">total</div>
+        </div>
+        <div class="card" style="padding:14px 18px;">
+          <div class="mono" style="font-size:22px; font-weight:700;" id="stat-appt-novo">0</div>
+          <div style="font-size:12px; color:var(--muted);">novos</div>
+        </div>
+        <button id="refresh-appt-btn" class="btn btn-ghost" style="width:auto; padding:0 16px; margin-left:auto;">Atualizar</button>
+      </div>
+      <div class="card leads-table-wrap" style="padding:8px;">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>Recebido em</th>
+              <th>Nome</th>
+              <th>Serviço</th>
+              <th>Dia / período</th>
+              <th>Área</th>
+              <th>Contato</th>
+              <th>Detalhes</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody"></tbody>
+        </table>
+        <div id="appt-empty-state" class="empty-state" style="display:none;">Nenhum agendamento ainda.</div>
+      </div>
     </div>
   </div>
 </div>
@@ -95,7 +138,18 @@ const emptyState = document.getElementById('empty-state');
 const statTotal = document.getElementById('stat-total');
 const statNovo = document.getElementById('stat-novo');
 
+const apptTbody = document.getElementById('appointments-tbody');
+const apptEmptyState = document.getElementById('appt-empty-state');
+const statApptTotal = document.getElementById('stat-appt-total');
+const statApptNovo = document.getElementById('stat-appt-novo');
+
+const tabLeadsBtn = document.getElementById('tab-leads-btn');
+const tabAppointmentsBtn = document.getElementById('tab-appointments-btn');
+const tabLeads = document.getElementById('tab-leads');
+const tabAppointments = document.getElementById('tab-appointments');
+
 const STATUS_OPTIONS = ['novo', 'contatado', 'fechado', 'perdido'];
+const PERIOD_LABELS = { manha: 'Manhã', tarde: 'Tarde', noite: 'Noite' };
 
 function formatDate(iso) {
   const d = new Date(iso);
@@ -152,6 +206,62 @@ async function loadLeads() {
   });
 }
 
+function formatDateOnly(iso) {
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+async function loadAppointments() {
+  const { data, error } = await supabase
+    .from('appointments')
+    .select('*')
+    .order('preferred_date', { ascending: true });
+
+  if (error) {
+    apptTbody.innerHTML = '';
+    apptEmptyState.style.display = 'block';
+    apptEmptyState.textContent = 'Erro ao carregar agendamentos: ' + error.message;
+    return;
+  }
+
+  statApptTotal.textContent = data.length;
+  statApptNovo.textContent = data.filter((a) => a.status === 'novo').length;
+
+  if (data.length === 0) {
+    apptTbody.innerHTML = '';
+    apptEmptyState.style.display = 'block';
+    apptEmptyState.textContent = 'Nenhum agendamento ainda.';
+    return;
+  }
+  apptEmptyState.style.display = 'none';
+
+  apptTbody.innerHTML = data.map((a) => `
+    <tr data-id="${a.id}">
+      <td>${formatDate(a.created_at)}</td>
+      <td>${escapeHtml(a.name)}</td>
+      <td>${escapeHtml(a.service)}</td>
+      <td>${formatDateOnly(a.preferred_date)}<br><span style="color:var(--muted);">${escapeHtml(PERIOD_LABELS[a.preferred_period] || a.preferred_period)}</span></td>
+      <td>${escapeHtml(a.address_area || '—')}</td>
+      <td>${escapeHtml(a.contact_method)}<br><span style="color:var(--muted);">${escapeHtml(a.contact_value)}</span></td>
+      <td style="max-width:200px;">${escapeHtml(a.notes || '—')}</td>
+      <td>
+        <select data-id="${a.id}" class="appt-status-select">
+          ${STATUS_OPTIONS.map((s) => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+
+  apptTbody.querySelectorAll('.appt-status-select').forEach((sel) => {
+    sel.addEventListener('change', async (e) => {
+      const id = e.target.getAttribute('data-id');
+      const newStatus = e.target.value;
+      await supabase.from('appointments').update({ status: newStatus }).eq('id', id);
+      loadAppointments();
+    });
+  });
+}
+
 function escapeHtml(str) {
   if (str == null) return '';
   return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -162,6 +272,7 @@ async function showLeadsView() {
   leadsView.style.display = 'block';
   logoutBtn.style.display = 'block';
   await loadLeads();
+  await loadAppointments();
 }
 
 function showLoginView() {
@@ -213,6 +324,21 @@ logoutBtn.addEventListener('click', async () => {
 });
 
 document.getElementById('refresh-btn').addEventListener('click', loadLeads);
+document.getElementById('refresh-appt-btn').addEventListener('click', loadAppointments);
+
+tabLeadsBtn.addEventListener('click', () => {
+  tabLeadsBtn.classList.add('active');
+  tabAppointmentsBtn.classList.remove('active');
+  tabLeads.style.display = 'block';
+  tabAppointments.style.display = 'none';
+});
+
+tabAppointmentsBtn.addEventListener('click', () => {
+  tabAppointmentsBtn.classList.add('active');
+  tabLeadsBtn.classList.remove('active');
+  tabAppointments.style.display = 'block';
+  tabLeads.style.display = 'none';
+});
 </script>
 </body>
 </html>
